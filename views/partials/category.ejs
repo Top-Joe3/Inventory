@@ -1,0 +1,19 @@
+<table>
+    <colgroup>
+        <% for (const key in category[0]){ %>
+            <col class="<%= key %>"></col>
+        <% } %>
+    </colgroup>
+    <tr>
+        <% for (const key in category[0]){ %>
+            <th><%= key %></th>
+        <% } %>
+        </tr>
+    <% category.forEach((product) => { %>
+        <tr>
+        <% for (const key in product){ %>
+            <td><%= product[key] %></td>
+        <% } %>
+        </tr>
+    <% }) %>
+</table>

@@ -1,0 +1,17 @@
+<form action="/delete" method="POST" class="form">
+  <label for="id">Enter drug id</label>
+  <input type="number" id="id" name="id" required />
+  <label for="password">Enter Password</label>
+  <input type="password" id="password" name="password" required />
+  <button type="submit" class="submit">Delete</button>
+</form>
+<% if (error?.length > 0) { %> 
+    <ul>
+        <% error.forEach((item) => { %> 
+            <li><%= item.msg %></li>
+        <% }) %>
+    </ul>
+<% } %> 
+<form action="/" method="GET">
+  <button type="submit" class="back">Go back</button>
+</form>

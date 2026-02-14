@@ -1,0 +1,30 @@
+<table>
+    <colgroup>
+        <% for (const key in products[0]){ %>
+            <col class="<%= key %>"></col>
+        <% } %>
+    </colgroup>
+    <tr>
+        <% for (const key in products[0]){ %>
+            <th><%= key %></th>
+        <% } %>
+        </tr>
+    <% products.forEach((product) => { %>
+        <tr>
+        <% for (const key in product){ %>
+            <td><%= product[key] %></td>
+        <% } %>
+        </tr>
+    <% }) %>
+</table>
+<div class="homeButtons">
+    <form action="/add" method="GET">
+        <button type="submit">Add a row</button>
+    </form>
+    <form action="/update" method="GET">
+        <button type="submit">Update a row</button>
+    </form>
+    <form action="/delete" method="GET">
+        <button type="submit">Delete a row</button>
+    </form>
+</div>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css">
+    <title><%= title %></title>
+  </head>
+  <body>
+    <header>
+      <div class="logo"><span class="capitals">D</span>igi<span class="capitals">R</span>x</div>
+      <form action="/categories" method="GET">
+        <select name="categories" onchange="this.form.submit()">
+            <option value="all_categories"
+  <%= selectedCategory === "all_categories" ? "selected" : "" %>>
+  All categories
+</option>
+
+<% categories.forEach((item) => { %>
+  <option value="<%= item.therapeutic_class %>"
+    <%= selectedCategory === item.therapeutic_class ? "selected" : "" %>>
+    <%= item.therapeutic_class %>
+  </option>
+<% }) %>
+        </select>
+      </form>
+    </header>
+    <main>
+        <%- include(view) %>
+        
+    </main>
+    <footer>
+      <div>A webCraft.dev creations | ackumeyjoseph1@gmail.com</div>
+    </footer>
+  </body>
+</html>
